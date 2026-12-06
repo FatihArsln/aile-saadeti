@@ -1,0 +1,47 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Decode PWA icons
+        run: |
+          if [ -f pwa-192x192.png.b64 ]; then
+            base64 -d pwa-192x192.png.b64 > pwa-192x192.png
+          fi
+          if [ -f pwa-512x512.png.b64 ]; then
+            base64 -d pwa-512x512.png.b64 > pwa-512x512.png
+          fi
+          file pwa-192x192.png pwa-512x512.png || true
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
