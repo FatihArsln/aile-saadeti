@@ -1,14 +1,28 @@
 # Aile Saadeti
 
-Eine familienfreundliche App, um den Propheten Muhammad ﷺ und die Sunnah spielerisch kennenzulernen.
+Eine familienfreundliche App, um den Propheten Muhammad ﷺ und die Sunnah spielerisch kennenzulernen. Deutsch und Türkisch.
 
-Geplante Live-URL (nach dem Einschalten von GitHub Pages):
-https://fatiharsln.github.io/aile-saadeti/
+Live: https://fatiharsln.github.io/aile-saadeti/
 
-## GitHub Pages einschalten (einmalig nötig)
+## Aufbau
 
-1. Öffne [Settings → Pages](https://github.com/FatihArsln/aile-saadeti/settings/pages).
-2. Unter **Build and deployment** → **Source** wähle **GitHub Actions**.
-3. Gehe zu [Actions](https://github.com/FatihArsln/aile-saadeti/actions), öffne den letzten Lauf **Deploy GitHub Pages** und klicke **Re-run jobs**.
+- `src/data/` – alle Inhalte: Geschichten, Sunnahs, Duas (je DE/TR), Elterntipps, Abzeichen, Wochenziele, Texte der Oberfläche (`i18n.ts`, `i18n.base.json`)
+- `src/data/weekPlan.ts` – Wochenplan „5 Minuten mit dem Propheten ﷺ“ (vorläufig; hier kommt der Jahresplan mit 48 Wochen hinein)
+- `src/pages/` – die Seiten der App
+- `src/lib/` – Speichern, Vorlesen, Sicherung, Datum
 
-Alternative ohne Actions: **Source** → **Deploy from a branch**, Branch **main**, Folder **/ (root)**, dann **Save**. Die PWA-Icons fehlen in diesem Fall im Repository als PNG (nur als `.b64` hinterlegt); die App selbst funktioniert trotzdem.
+Regeln für Inhalte: Hadithe nur aus sunnitischen Quellen mit Nummer (Zählung wie auf sunnah.com), keine Bilder des Propheten ﷺ oder der Sahaba, keine personenbezogenen Daten von Kindern. Türkische Texte vor Veröffentlichung von einem Hoca gegenlesen lassen.
+
+## Entwickeln
+
+```bash
+npm install
+npm run dev     # lokale Vorschau
+npm run build   # fertige App in dist/
+```
+
+## Veröffentlichen
+
+Jeder Push auf `main` baut die App mit GitHub Actions und stellt sie auf GitHub Pages (Settings → Pages → Source: **GitHub Actions**).
+
+Gespeichert wird nur im Browser (localStorage, Schlüssel `aile_saadeti_*`). Die Schlüssel und die Datenform sind seit Version 1 gleich geblieben, damit vorhandener Fortschritt erhalten bleibt.

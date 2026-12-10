@@ -1,0 +1,56 @@
+@import '@fontsource/amiri/400.css';
+@import '@fontsource/amiri/700.css';
+@import '@fontsource/noto-naskh-arabic/500.css';
+@import '@fontsource/noto-naskh-arabic/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-islamic-light text-gray-800;
+    background-image: url("data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='80'%20height='80'%20viewBox='0%200%2080%2080'%3e%3cg%20fill='none'%20stroke='%232D5F5D'%20stroke-width='1'%20opacity='0.18'%3e%3cpath%20d='M40%204%20L46%2034%20L76%2040%20L46%2046%20L40%2076%20L34%2046%20L4%2040%20L34%2034%20Z'/%3e%3ccircle%20cx='40'%20cy='40'%20r='8'/%3e%3c/g%3e%3c/svg%3e");
+    background-size: 80px 80px;
+    font-family: ui-sans-serif, system-ui, 'Noto Naskh Arabic', Amiri, sans-serif;
+    overflow-x: hidden;
+  }
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .arabic-text {
+    text-align: right;
+    direction: rtl;
+    font-family: Amiri, 'Noto Naskh Arabic', serif;
+  }
+  .card {
+    @apply rounded-2xl bg-white p-6 shadow-lg;
+  }
+  .btn-primary {
+    @apply rounded-xl bg-islamic-primary px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-islamic-secondary active:scale-95;
+  }
+  .btn-secondary {
+    @apply rounded-xl bg-islamic-accent px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-islamic-secondary active:scale-95;
+  }
+  .btn-light {
+    @apply rounded-xl bg-white px-6 py-3 text-center font-semibold text-islamic-primary shadow transition-colors hover:bg-islamic-light active:scale-95;
+  }
+  .nav-item {
+    @apply flex flex-col items-center justify-center gap-1 text-xs font-medium text-islamic-primary transition-colors;
+  }
+  .nav-item.active {
+    @apply text-islamic-gold;
+  }
+  .page {
+    @apply mx-auto max-w-3xl px-4 py-6;
+  }
+  .page-title {
+    @apply mb-2 text-3xl font-bold text-islamic-primary;
+  }
+  .back-link {
+    @apply mb-4 flex items-center gap-2 font-semibold text-islamic-primary;
+  }
+}
